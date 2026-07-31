@@ -1,0 +1,36 @@
+class Solution {
+    public int longestPalindrome(String s) {
+        // Create a HashMap to stored the times each number occured
+        HashMap<Character, Integer> map = new HashMap<>();
+
+        // Create a variable to stored the result times
+        int times = 0;
+
+        // Create a variable to see whether there is odd number
+        boolean hasOdd = false;
+
+        for (char c : s.toCharArray()) {
+            map.put(c, map.getOrDefault(c, 0) + 1);
+        }
+
+        // Tranverse to count the result times
+        for (Map.Entry<Character, Integer> entry : map.entrySet()) {
+            Character key = entry.getKey();
+            Integer value = entry.getValue();
+
+            // First circumstance
+            if (value % 2 == 0) {
+                times += value;
+            } else {
+                times += value - 1;
+                hasOdd = true;
+            }
+        }
+
+        if (hasOdd == true) {
+            times += 1;
+        }
+
+        return times;
+    }
+}
